@@ -1,0 +1,45 @@
+name: Multi-OS Testing - Rizwan
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Testing message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS information
+        run: uname -a
+
+      - name: Create Ubuntu test file
+        run: echo "Ubuntu test by Rizwan" > test-ubuntu.txt
+
+      - name: Display Ubuntu test file
+        run: cat test-ubuntu.txt
+
+      - name: Ubuntu completed
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Testing message
+        run: echo "Testing on Windows..."
+
+      - name: Display OS information
+        run: systeminfo
+
+      - name: Create Windows test file
+        run: echo "Windows test by Rizwan" > test-windows.txt
+
+      - name: Display Windows test file
+        run: type test-windows.txt
+
+      - name: Windows completed
+        run: echo "Windows tests completed"
